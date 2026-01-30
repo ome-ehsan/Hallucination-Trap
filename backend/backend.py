@@ -5,7 +5,7 @@ from logic import LogicEngine
 
 class HallucinationTrap:
     def __init__(self):
-        print("--- 🧠 Initializing Research Core ---")
+        print("--- Initializing Research Core ---")
         self.writer = LocalGenerator()
         # Pass verbose=False to keep the UI clean, or True for debugging
         self.judge = LogicEngine(verbose=False)
@@ -60,7 +60,7 @@ class HallucinationTrap:
         return {
             "text": anchor,
             "status": status,
-            "instability_score": avg_instability,
+            "score": avg_instability,
             "reasoning": reasoning,
             "streams": streams
         }
