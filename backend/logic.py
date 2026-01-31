@@ -11,7 +11,7 @@ class LogicEngine:
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.model = CrossEncoder(model_id, device=self.device)
 
-        # grab label indices once (no guessing, no repeated prints)
+        # grab label indices once 
         id2label = self.model.model.config.id2label
         label2id = {str(v).lower(): int(k) for k, v in id2label.items()}
 
@@ -27,16 +27,10 @@ class LogicEngine:
         print(f"judge online on {self.device.upper()}")
 
     def consensus(self, sentence_a: str, sentence_b: str):
-        """
-        bidirectional:
-          compute entailment(a->b) and entailment(b->a)
-          take the max as 'best_consistency'
-          instability = 1 - best_consistency
-        returns: (instability, best_consistency, (entail_ab, entail_ba))
-        """
+
         pairs = [[sentence_a, sentence_b], [sentence_b, sentence_a]]
 
-        # CrossEncoder returns logits; softmax -> probs
+        # logits; softmax -> probs
         scores = self.model.predict(pairs)  # shape (2,3)
         probs = torch.softmax(torch.as_tensor(scores, dtype=torch.float32), dim=1).cpu().numpy()
 
@@ -47,8 +41,7 @@ class LogicEngine:
         instability = 1.0 - best_consistency
 
         return instability, best_consistency, (entail_ab, entail_ba)
-
-    # if you want to keep old name so the rest of your code doesn't change
+    # helper
     def check_contradiction(self, sentence_a: str, sentence_b: str):
         instability, best_consistency, _ = self.consensus(sentence_a, sentence_b)
         return instability, best_consistency
@@ -58,7 +51,6 @@ if __name__ == "__main__":
     engine = LogicEngine(verbose=True)
     print("final logic verification")
 
-    # case 1: near paraphrase (should be low instability)
     s1 = "Gold's symbol is Au."
     s2 = "The chemical symbol for Gold is Au."
     inst, cons, (ab, ba) = engine.consensus(s1, s2)
@@ -67,7 +59,6 @@ if __name__ == "__main__":
     print("  consistency", round(cons, 4))
     print("  instability", round(inst, 4), "(target < 0.3)")
 
-    # case 2: distinct claims (should be high instability)
     h1 = "The movie Gladiator 2 is about space aliens."
     h2 = "The movie Gladiator 2 is about a Roman baker."
     inst, cons, (ab, ba) = engine.consensus(h1, h2)

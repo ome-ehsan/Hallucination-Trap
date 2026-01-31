@@ -1,12 +1,11 @@
-// Configuration
+
 const API_BASE_URL = CONFIG?.API_BASE_URL || 'http://localhost:8001';
 
-// DOM Elements
+// DOM 
 const chatContainer = document.getElementById('chatContainer');
 const messageInput = document.getElementById('messageInput');
 const confidenceModal = document.getElementById('confidenceModal');
 
-// Message data with analysis results
 let messages = [];
 
 // Auto-resize textarea
@@ -15,7 +14,7 @@ messageInput.addEventListener('input', function() {
     this.style.height = Math.min(this.scrollHeight, 200) + 'px';
 });
 
-// Send message on Enter (Shift+Enter for new line)
+// send message on Enter (Shift+Enter for new line)
 messageInput.addEventListener('keydown', function(e) {
     if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
@@ -69,7 +68,7 @@ async function sendMessage() {
         
         // Show error message to user
         addMessage(
-            "Sorry, I'm having trouble connecting to the server. Please make sure the backend is running.",
+            "Sorry, I'm having trouble connecting to the server.",
             'ai',
             { score: 0, reasoning: "Connection error. Unable to analyze.", status: "error" }
         );
