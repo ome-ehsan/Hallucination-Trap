@@ -3,7 +3,8 @@ import sys
 from llama_cpp import Llama
 
 # config
-MODEL_PATH = "./model/Phi-3-mini-4k-instruct-q4.gguf" 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "model", "Phi-3-mini-4k-instruct-q4.gguf") 
 # -1 = Offload ALL layers to GPU. If you get OutOfMemory errors, change this to 20 or 30.
 N_GPU_LAYERS = -1 
 CTX_SIZE = 4096

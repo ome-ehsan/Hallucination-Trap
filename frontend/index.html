@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTrap</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js"></script>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-container">
+                <svg class="logo-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <span class="logo-text">HTrap</span>
+            </div>
+            <button class="dropdown-btn">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="sidebar-content">
+            <button class="new-chat-btn">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 3H17V14H6L3 17V3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+
+            <button class="sidebar-icon-btn">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M10 10L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+            </button>
+
+            <button class="sidebar-icon-btn">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="sidebar-bottom">
+            <button class="sidebar-icon-btn">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M10 2C13.5 2 16 4.5 16 8C16 11.5 13.5 14 10 14C8.5 14 7.5 13.5 6.5 13L3 14L4 10.5C3.5 9.5 3 8.5 3 7C3 4.5 5.5 2 9 2"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+            <div class="user-profile">
+                <div class="user-avatar">HA</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="chat-header">
+            <button class="share-btn">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 2V10M8 2L5 5M8 2L11 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M3 10V13H13V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                Share
+            </button>
+            <button class="menu-btn">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="8" cy="3" r="1" fill="currentColor" />
+                    <circle cx="8" cy="8" r="1" fill="currentColor" />
+                    <circle cx="8" cy="13" r="1" fill="currentColor" />
+                </svg>
+            </button>
+        </header>
+
+        <div class="chat-container" id="chatContainer">
+            <!-- Messages will be appended here -->
+        </div>
+
+        <div class="input-container">
+            <div class="input-wrapper">
+                <button class="input-icon-btn attachment-btn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 3V17M3 10H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+
+                <textarea id="messageInput" class="message-input" placeholder="Ask anything" rows="1"></textarea>
+
+                <button class="input-icon-btn voice-btn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="10" cy="10" r="3" fill="currentColor" />
+                        <circle cx="10" cy="10" r="6" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
+                </button>
+
+                <button class="input-icon-btn voice-btn-alt">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="7" y="3" width="6" height="10" rx="3" stroke="currentColor" stroke-width="1.5" />
+                        <path d="M10 13V17M7 17H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+            <div class="input-footer">
+                HTrap can make mistakes. Check important info.
+            </div>
+        </div>
+    </main>
+
+    <!-- Confidence Modal (hidden by default) -->
+    <div id="confidenceModal" class="confidence-modal">
+        <div class="confidence-content">
+            <div class="confidence-item">
+                <span class="confidence-label">Confusion Score</span>
+                <span class="confidence-value" id="confidenceScore">-</span>
+            </div>
+            <div class="confidence-item">
+                <span class="confidence-label">Reasoning</span>
+                <span class="confidence-value" id="consensusValue">-</span>
+            </div>
+        </div>
+        <div class="modal-arrow"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
